@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Genealogy\PeopleTable;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,10 @@ Route::livewire('/dashboard', 'pages::charity.dashboard')->middleware(['auth', '
 
 Route::view("shura", "shura")->name('shura');
 
+
+Route::livewire('/genealogy','pages::person.people')->name('genealogy');
+Route::livewire('family-tree/tree', 'pages::person.family-tree')->name('family-tree');
+Route::livewire('family-tree/tree/{rootId}', 'pages::person.family-tree')->name('family-tree.root');
 
 
 require __DIR__.'/settings.php';
